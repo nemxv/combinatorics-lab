@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combinatorics Lab | Изучение комбинаторики</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка приложения -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cubes"></i>
+                    <h1>Combinatorics<span class="logo-accent">Lab</span></h1>
+                </div>
+                <p class="tagline">Визуальная лаборатория для изучения комбинаторных формул</p>
+            </div>
+            <div class="header-decoration">
+                <div class="decoration-item"></div>
+                <div class="decoration-item"></div>
+                <div class="decoration-item"></div>
+            </div>
+        </header>
+
+        <!-- Основное содержимое -->
+        <main class="main-content">
+            <!-- Левая панель управления -->
+            <section class="control-section">
+                <div class="section-card">
+                    <div class="card-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <h2>Параметры вычислений</h2>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="operationType">
+                            <i class="fas fa-shapes"></i>
+                            Тип комбинаторной операции
+                        </label>
+                        <select id="operationType" class="styled-select">
+                            <option value="permutation">Перестановки (P)</option>
+                            <option value="permutation-rep">Перестановки с повторениями</option>
+                            <option value="arrangement">Размещения (A)</option>
+                            <option value="arrangement-rep">Размещения с повторениями</option>
+                            <option value="combination">Сочетания (C)</option>
+                            <option value="combination-rep">Сочетания с повторениями</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="param-control">
+                            <label for="nValue">
+                                <i class="fas fa-hashtag"></i>
+                                n (общее количество элементов)
+                            </label>
+                            <div class="input-with-slider">
+                                <input type="number" id="nValue" min="1" max="10" value="5" class="param-input">
+                                <input type="range" id="nSlider" min="1" max="10" value="5" class="param-slider">
+                            </div>
+                        </div>
+
+                        <div class="param-control" id="kControl">
+                            <label for="kValue">
+                                <i class="fas fa-list-ol"></i>
+                                k (выбираемых элементов)
+                            </label>
+                            <div class="input-with-slider">
+                                <input type="number" id="kValue" min="1" max="5" value="3" class="param-input">
+                                <input type="range" id="kSlider" min="1" max="5" value="3" class="param-slider">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="repetitions-section" id="repetitionsSection">
+                        <div class="section-subheader">
+                            <i class="fas fa-redo-alt"></i>
+                            <h3>Повторения элементов</h3>
+                        </div>
+                        <div id="repetitionsList" class="repetitions-list">
+                            <!-- Динамически генерируемые поля -->
+                        </div>
+                        <button type="button" id="addRepetition" class="icon-button">
+                            <i class="fas fa-plus-circle"></i>
+                            Добавить тип элементов
+                        </button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="calculateBtn" class="primary-button">
+                            <i class="fas fa-calculator"></i>
+                            Вычислить
+                        </button>
+                        <button id="exampleBtn" class="secondary-button">
+                            <i class="fas fa-random"></i>
+                            Пример
+                        </button>
+                        <button id="resetBtn" class="secondary-button">
+                            <i class="fas fa-undo"></i>
+                            Сброс
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Теоретическая справка -->
+                <div class="section-card">
+                    <div class="card-header">
+                        <i class="fas fa-book-open"></i>
+                        <h2>Теоретическая справка</h2>
+                    </div>
+                    <div id="theoryContent" class="theory-content">
+                        <!-- Динамически загружаемая теория -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Правая панель результатов -->
+            <section class="results-section">
+                <!-- Блок с результатами -->
+                <div class="section-card">
+                    <div class="card-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h2>Результаты вычислений</h2>
+                    </div>
+                    
+                    <div class="result-display">
+                        <div class="formula-box">
+                            <h3><i class="fas fa-square-root-alt"></i> Используемая формула</h3>
+                            <div id="formulaDisplay" class="formula">
+                                P(n) = n!
+                            </div>
+                        </div>
+
+                        <div class="steps-box">
+                            <h3><i class="fas fa-list-ol"></i> Пошаговое решение</h3>
+                            <div id="stepByStep" class="steps-list">
+                                <!-- Шаги решения -->
+                            </div>
+                        </div>
+
+                        <div class="final-result-box">
+                            <h3><i class="fas fa-check-circle"></i> Итоговый результат</h3>
+                            <div id="finalResult" class="result-value">
+                                P(5) = 120
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Визуализация -->
+                <div class="section-card">
+                    <div class="card-header">
+                        <i class="fas fa-eye"></i>
+                        <h2>Визуализация комбинаций</h2>
+                    </div>
+                    
+                    <div class="visualization-container">
+                        <div class="elements-box">
+                            <h3>Исходные элементы</h3>
+                            <div id="elementsDisplay" class="elements-grid">
+                                <!-- Элементы будут здесь -->
+                            </div>
+                        </div>
+                        
+                        <div class="combinations-box">
+                            <h3>Сгенерированные комбинации</h3>
+                            <div id="combinationsDisplay" class="combinations-display">
+                                <!-- Комбинации будут здесь -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-controls">
+                        <button id="prevBtn" class="nav-button" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="counter">
+                            <span id="currentIndex">1</span> из <span id="totalCombinations">10</span>
+                        </div>
+                        <button id="nextBtn" class="nav-button">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Примеры из жизни -->
+                <div class="section-card">
+                    <div class="card-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h2>Практические примеры</h2>
+                    </div>
+                    <div id="examplesList" class="examples-list">
+                        <!-- Примеры будут загружены здесь -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Подвал -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>Combinatorics Lab • Инструмент для изучения комбинаторики</p>
+                    <p class="copyright">© 2026 Все права защищены</p>
+                </div>
+                <div class="footer-links">
+                    <button id="helpBtn" class="footer-link">
+                        <i class="fas fa-question-circle"></i>
+                        Помощь
+                    </button>
+                    <button id="aboutBtn" class="footer-link">
+                        <i class="fas fa-info-circle"></i>
+                        О программе
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> Помощь по использованию</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-section">
+                    <h3>Как пользоваться приложением</h3>
+                    <p>1. Выберите тип комбинаторной операции в выпадающем списке</p>
+                    <p>2. Установите параметры n и k с помощью ползунков или ввода чисел</p>
+                    <p>3. Для операций с повторениями укажите количество повторений каждого элемента</p>
+                    <p>4. Нажмите "Вычислить" для получения результата с пошаговым решением</p>
+                    <p>5. Используйте кнопки навигации для просмотра сгенерированных комбинаций</p>
+                </div>
+                
+                <div class="help-section">
+                    <h3>Типы комбинаторных операций</h3>
+                    <ul>
+                        <li><strong>Перестановки</strong> — все возможные упорядочения n элементов</li>
+                        <li><strong>Размещения</strong> — выбор k элементов из n с учётом порядка</li>
+                        <li><strong>Сочетания</strong> — выбор k элементов из n без учёта порядка</li>
+                        <li><strong>... с повторениями</strong> — элементы могут повторяться</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-info-circle"></i> О программе</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Combinatorics Lab</h3>
+                <p>Версия 2.1</p>
+                <p>Интерактивное приложение для изучения и визуализации комбинаторных формул.</p>
+                <p>Разработано для демонстрации основных концепций комбинаторики с помощью наглядных примеров и пошаговых решений.</p>
+                <p>Используйте приложение для углублённого изучения комбинаторики и решения практических задач.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
